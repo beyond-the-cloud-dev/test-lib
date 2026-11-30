@@ -21,18 +21,6 @@ Install the Test Lib unlocked package with `btcdev` namespace to your Salesforce
     <p style="margin: 0px;">Install on Production</p>
 </a>
 
-## Install via Unmanaged Package
-
-Install the Test Lib unmanaged package without namespace to your Salesforce environment:
-
-**IN PROGRESS**
-
-<!-- `/packaging/installPackage.apexp?p0=04tXXXXXXXXXXXXXXX`
-
-[Install on Sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tXXXXXXXXXXXXXXX)
-
-[Install on Production](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tXXXXXXXXXXXXXXX) -->
-
 ## Deploy via Button
 
 Click the button below to deploy Test Lib to your environment.
