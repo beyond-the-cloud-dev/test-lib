@@ -152,6 +152,16 @@ public class ContactTestModule implements TestModule.BuilderProvider, TestModule
        src="https://raw.githubusercontent.com/afawcett/githubsfdeploy/master/deploy.png">
 </a>
 
+## AI Skills
+
+Skills that teach AI coding agents (Claude Code, Cursor, Codex, GitHub Copilot) how to create test modules, insert test records and build records in memory:
+
+```bash
+npx skills add beyond-the-cloud-dev/test-lib
+```
+
+The files are in [`skills`](./skills). Read more in the [documentation](https://testlib.beyondthecloud.dev/ai-skills).
+
 # Documentation 
 
 Visit the [documentation](https://testlib.beyondthecloud.dev/) to view the full documentation.

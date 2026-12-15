@@ -134,6 +134,7 @@ export default defineConfig({
         items: [
           { text: "Introduction", link: "/introduction" },
           { text: "Installation", link: "/installation" },
+          { text: "AI Skills", link: "/ai-skills" },
         ],
       },
       {
