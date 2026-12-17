@@ -1,5 +1,7 @@
 ---
 description: Free skills that teach AI coding agents how to create test modules, insert test records and build records in memory with Test Lib.
+aside: false
+pageClass: ai-skills-page
 ---
 
 # AI Skills
@@ -8,11 +10,15 @@ Skills are short guides for AI coding agents, such as Claude Code, Cursor, Codex
 
 They are free and open source (MIT), like the library.
 
-| Skill | What it helps with |
-| --- | --- |
-| `test-lib-data` | Test modules, builders, mockers and values per record |
+| Skill | What it helps with | Source |
+| --- | --- | --- |
+| `test-lib-data` | Test modules, builders, mockers and values per record | [GitHub](https://github.com/beyond-the-cloud-dev/test-lib/tree/main/skills/test-lib-data) |
 
-[See the files on GitHub](https://github.com/beyond-the-cloud-dev/test-lib/tree/main/skills)
+<llm-exclude>
+
+<AiSkillExample />
+
+</llm-exclude>
 
 ## Install
 
