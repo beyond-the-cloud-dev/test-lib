@@ -80,7 +80,7 @@ public class ContactTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class Templates implements TestModule.Template {
+    private class Templates implements TestModule.Template {
         public SObject defaultTemplate() {
             return new Contact(FirstName = 'Test', LastName = 'Contact', Email = 'test.contact@example.com');
         }
@@ -93,7 +93,7 @@ public class ContactTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class ContactRandomizer implements TestModule.RecordRandomizer {
+    private class ContactRandomizer implements TestModule.RecordRandomizer {
         public Map<SObjectField, TestModule.FieldRandomizer> randomizers() {
             return new Map<SObjectField, TestModule.FieldRandomizer>{
                 Contact.FirstName => new FirstNameRandomizer(),
@@ -102,7 +102,7 @@ public class ContactTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class FirstNameRandomizer implements TestModule.FieldRandomizer {
+    private class FirstNameRandomizer implements TestModule.FieldRandomizer {
         private List<String> firstNames = new List<String>{ 'John', 'Jane', 'Bob', 'Alice' };
 
         public Object generate(Integer index) {
@@ -110,7 +110,7 @@ public class ContactTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class LastNameRandomizer implements TestModule.FieldRandomizer {
+    private class LastNameRandomizer implements TestModule.FieldRandomizer {
         public Object generate(Integer index) {
             return 'Contact ' + (index + 1);
         }
