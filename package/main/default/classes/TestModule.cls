@@ -7,11 +7,9 @@
 @IsTest
 global class TestModule {
     global interface BuilderProvider {
-        Builder Builder();
     }
 
     global interface MockerProvider {
-        Mocker Mocker();
     }
 
     global interface Builder {

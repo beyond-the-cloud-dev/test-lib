@@ -5,14 +5,11 @@
  * v1.0.0
 **/
 @IsTest
-@TestVisible
-private class TestModule {
+public class TestModule {
     public interface BuilderProvider {
-        Builder Builder();
     }
 
     public interface MockerProvider {
-        Mocker Mocker();
     }
 
     public interface Builder {
