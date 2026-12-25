@@ -139,6 +139,27 @@ Assert.areEqual(5, acc.Contacts.size());
 Assert.areEqual(3, acc.Opportunities.size());
 ```
 
+### Nested Children
+
+Children can have children of their own. Build the lowest level first, then pass each level to the one above it.
+
+```apex
+List<Opportunity> opportunities = OpportunityTestModule.Mocker().build(3);
+
+List<Account> childAccounts = AccountTestModule.Mocker()
+    .setChildren('Opportunities', opportunities)
+    .build(2);
+
+Account acc = (Account) AccountTestModule.Mocker()
+    .setChildren('ChildAccounts', childAccounts)
+    .build();
+
+Assert.areEqual(2, acc.ChildAccounts.size());
+Assert.areEqual(3, acc.ChildAccounts[0].Opportunities.size());
+```
+
+With `build(Integer)`, every record gets a copy of the same children, including any fake Ids.
+
 ## setFakeId
 
 Generate and set a fake ID for the mock record.

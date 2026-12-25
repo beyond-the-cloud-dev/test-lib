@@ -330,6 +330,25 @@ private class TestModule_Test {
     }
 
     @IsTest
+    static void mockerNestedChildren() {
+        List<Contact> contacts = new List<Contact>{
+            (Contact) new ContactTestModule().Mocker().withLastName('Smith').build(),
+            (Contact) new ContactTestModule().Mocker().withLastName('Jones').build()
+        };
+        List<Account> childAccounts = new List<Account>{ (Account) new AccountTestModule().Mocker().withName('Child Account').withContacts(contacts).build() };
+
+        // Test
+        Account acc = (Account) new AccountTestModule().Mocker().withName('Parent Account').setChildren('ChildAccounts', childAccounts).build();
+
+        // Verify
+        Assert.areEqual(1, acc.ChildAccounts.size());
+        Assert.areEqual('Child Account', acc.ChildAccounts[0].Name);
+        Assert.areEqual(2, acc.ChildAccounts[0].Contacts.size());
+        Assert.areEqual('Smith', acc.ChildAccounts[0].Contacts[0].LastName);
+        Assert.areEqual('Jones', acc.ChildAccounts[0].Contacts[1].LastName);
+    }
+
+    @IsTest
     static void mockerBuildMultiple() {
         // Test
         List<SObject> accounts = new AccountTestModule().Mocker().build(3);
