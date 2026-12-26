@@ -21,6 +21,21 @@ The Test Lib allows for easy test data creation in Apex.
 
 Test Lib is part of [Apex Fluently](https://apexfluently.beyondthecloud.dev/), a suite of production-ready Salesforce libraries by [Beyond the Cloud](https://blog.beyondthecloud.dev/blog).
 
+**Usage**
+
+```java
+// Builder - creates real records in database
+Contact businessContact = (Contact) ContactTestModule.Builder()
+    .business()
+    .buildAndInsert();
+
+// Mocker - creates in-memory records (no DML)
+Contact mockedContact = (Contact) ContactTestModule.Mocker()
+    .withFakeId()
+    .withAccountName('Acme')
+    .build();
+```
+
 **Test Module**
 
 ```java
