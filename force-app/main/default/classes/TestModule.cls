@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 Beyond The Cloud Sp. z o.o. (BeyondTheCloud.Dev)
+ * Copyright (c) 2027 Beyond The Cloud Sp. z o.o. (BeyondTheCloud.Dev)
  * Licensed under the MIT License (https://github.com/beyond-the-cloud-dev/test-lib/blob/main/LICENSE)
  * 
  * v1.0.0
@@ -50,6 +50,9 @@ public class TestModule {
 
     public interface RecordRandomizer {
         Map<SObjectField, TestModule.FieldRandomizer> randomizers();
+    }
+
+    public interface Connector {
     }
 
     // Default utilities
