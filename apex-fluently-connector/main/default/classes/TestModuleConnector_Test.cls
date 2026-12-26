@@ -27,7 +27,7 @@ private class TestModuleConnector_Test {
 
         // Verify
         Assert.isTrue(Pattern.matches('\\d+\\.\\d+\\.\\d+', (String) result.get('version')), 'The version should be MAJOR.MINOR.PATCH.');
-        Assert.areEqual(new List<Object>{ 'describe', 'describeModules' }, result.get('actions'), 'The actions should match the expected ones.');
+        Assert.areEqual(new List<Object>{ 'describe', 'describeModules', 'describeSuites' }, result.get('actions'), 'The actions should match the expected ones.');
         Assert.areEqual(TestModule.class.getName().removeEnd('TestModule').removeEnd('.'), result.get('namespace'), 'The namespace should be the one Test Lib runs in.');
     }
 
@@ -55,7 +55,7 @@ private class TestModuleConnector_Test {
         // Verify
         Assert.isInstanceOfType(callableException, IllegalArgumentException.class, 'An unknown action should be rejected with an IllegalArgumentException.');
         Assert.areEqual(
-            'TestModuleConnector does not know action "deleteEverything". Known actions: describe, describeModules',
+            'TestModuleConnector does not know action "deleteEverything". Known actions: describe, describeModules, describeSuites',
             callableException.getMessage(),
             'The exception message should match the expected one.'
         );
@@ -130,11 +130,91 @@ private class TestModuleConnector_Test {
         Assert.areEqual(new Set<String>{ 'moduleNameToInfo' }, result.keySet(), 'The ApexTypeImplementor query should run.');
     }
 
+    @IsTest
+    static void describeSuites() {
+        // Setup
+        TestModuleConnector.mockedSuites = new List<ApexTestSuite>{
+            suite('Smoke', new List<TestSuiteMembership>{ membership(null, 'AccountService_Test'), membership('acme', 'Invoice_Test') }),
+            suite('Regression', new List<TestSuiteMembership>{ membership(null, 'AccountService_Test') })
+        };
+
+        // Test
+        Map<String, Object> result = call('describeSuites', null);
+
+        // Verify
+        Assert.areEqual(
+            new Map<String, Object>{
+                'Smoke' => new Map<String, Object>{ 'classNames' => new List<Object>{ 'AccountService_Test', 'acme.Invoice_Test' } },
+                'Regression' => new Map<String, Object>{ 'classNames' => new List<Object>{ 'AccountService_Test' } }
+            },
+            result.get('suiteNameToInfo'),
+            'Each suite should be listed with the classes it runs.'
+        );
+    }
+
+    @IsTest
+    static void describeSuitesWithEmptySuite() {
+        // Setup
+        TestModuleConnector.mockedSuites = new List<ApexTestSuite>{ suite('Smoke', new List<TestSuiteMembership>()) };
+
+        // Test
+        Map<String, Object> result = call('describeSuites', null);
+
+        // Verify
+        Assert.areEqual(
+            new Map<String, Object>{ 'Smoke' => new Map<String, Object>{ 'classNames' => new List<Object>() } },
+            result.get('suiteNameToInfo'),
+            'A suite without classes should be listed with no class names.'
+        );
+    }
+
+    @IsTest
+    static void describeSuitesWithoutSuites() {
+        // Setup
+        TestModuleConnector.mockedSuites = new List<ApexTestSuite>();
+
+        // Test
+        Map<String, Object> result = call('describeSuites', null);
+
+        // Verify
+        Assert.areEqual(new Map<String, Object>{ 'suiteNameToInfo' => new Map<String, Object>() }, result, 'The suites should be empty when the org has no test suite.');
+    }
+
+    @IsTest
+    static void describeSuitesNotMocked() {
+        // Test
+        Map<String, Object> result = call('describeSuites', null);
+
+        // Verify
+        Assert.areEqual(new Set<String>{ 'suiteNameToInfo' }, result.keySet(), 'The ApexTestSuite query should run.');
+    }
+
     private static ApexTypeImplementor implementor(String classNamespacePrefix, String className, String interfaceName) {
         // JSON sets the fields, which are not writable.
         return (ApexTypeImplementor) JSON.deserialize(
             JSON.serialize(new Map<String, Object>{ 'ClassNamespacePrefix' => classNamespacePrefix, 'ClassName' => className, 'InterfaceName' => interfaceName }),
             ApexTypeImplementor.class
+        );
+    }
+
+    private static ApexTestSuite suite(String suiteName, List<TestSuiteMembership> memberships) {
+        // JSON sets the child records, which are not writable.
+        return (ApexTestSuite) JSON.deserialize(
+            JSON.serialize(
+                new Map<String, Object>{
+                    'TestSuiteName' => suiteName,
+                    'ApexClassJunctions' => new Map<String, Object>{ 'totalSize' => memberships.size(), 'done' => true, 'records' => memberships }
+                }
+            ),
+            ApexTestSuite.class
+        );
+    }
+
+    private static TestSuiteMembership membership(String classNamespacePrefix, String className) {
+        // JSON sets the fields of the class, which are not writable.
+        return (TestSuiteMembership) JSON.deserialize(
+            JSON.serialize(new Map<String, Object>{ 'ApexClass' => new Map<String, Object>{ 'NamespacePrefix' => classNamespacePrefix, 'Name' => className } }),
+            TestSuiteMembership.class
         );
     }
 
