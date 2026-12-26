@@ -5,15 +5,14 @@
       <img alt="Test Lib logo" src="./website/public/logo.png" height="98">
     </picture>
   </a>
-  <h1><a href="https://testlib.beyondthecloud.dev">Test Lib (BETA)</a></h1>
+  <h1><a href="https://testlib.beyondthecloud.dev">Test Lib</a></h1>
 
 <a href="https://beyondthecloud.dev"><img alt="Beyond The Cloud logo" src="https://img.shields.io/badge/MADE_BY_BEYOND_THE_CLOUD-555?style=for-the-badge"></a>
 
-<img alt="API version" src="https://img.shields.io/badge/api-v67.0-blue?style=for-the-badge">
+<img alt="API version" src="https://img.shields.io/badge/api-v68.0-blue?style=for-the-badge">
 <a href="https://github.com/beyond-the-cloud-dev/test-lib/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-mit-green?style=for-the-badge"></a>
 <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/beyond-the-cloud-dev/test-lib?style=for-the-badge&logo=github&color=blue">
 <img alt="GitHub Release" src="https://img.shields.io/github/v/release/beyond-the-cloud-dev/test-lib?display_name=tag&style=for-the-badge&color=blue">
-<!-- <img alt="Codecov" src="https://img.shields.io/codecov/c/github/beyond-the-cloud-dev/test-lib?style=for-the-badge"> -->
 </div>
 
 # Getting Started
@@ -107,7 +106,7 @@ public class ContactTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class Templates implements TestModule.Template {
+    private class Templates implements TestModule.Template {
         public SObject defaultTemplate() {
             return new Contact(FirstName = 'Test', LastName = 'Contact', Email = 'test.contact@example.com');
         }
@@ -120,7 +119,7 @@ public class ContactTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class ContactRandomizer implements TestModule.RecordRandomizer {
+    private class ContactRandomizer implements TestModule.RecordRandomizer {
         public Map<SObjectField, TestModule.FieldRandomizer> randomizers() {
             return new Map<SObjectField, TestModule.FieldRandomizer>{
                 Contact.FirstName => new FirstNameRandomizer(),
@@ -129,7 +128,7 @@ public class ContactTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class FirstNameRandomizer implements TestModule.FieldRandomizer {
+    private class FirstNameRandomizer implements TestModule.FieldRandomizer {
         private List<String> firstNames = new List<String>{ 'John', 'Jane', 'Bob', 'Alice' };
 
         public Object generate(Integer index) {
@@ -137,7 +136,7 @@ public class ContactTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class LastNameRandomizer implements TestModule.FieldRandomizer {
+    private class LastNameRandomizer implements TestModule.FieldRandomizer {
         public Object generate(Integer index) {
             return 'Contact ' + (index + 1);
         }

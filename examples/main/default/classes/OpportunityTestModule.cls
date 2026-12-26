@@ -90,7 +90,7 @@ public class OpportunityTestModule implements TestModule.BuilderProvider, TestMo
         }
     }
 
-    public class Templates implements TestModule.Template {
+    private class Templates implements TestModule.Template {
         public SObject defaultTemplate() {
             return new Opportunity(Name = 'Test Opportunity', StageName = 'Prospecting', CloseDate = Date.today().addDays(30));
         }
@@ -103,7 +103,7 @@ public class OpportunityTestModule implements TestModule.BuilderProvider, TestMo
         }
     }
 
-    public class OpportunityRandomizer implements TestModule.RecordRandomizer {
+    private class OpportunityRandomizer implements TestModule.RecordRandomizer {
         public Map<SObjectField, TestModule.FieldRandomizer> randomizers() {
             return new Map<SObjectField, TestModule.FieldRandomizer>{
                 Opportunity.Name => new OpportunityNameRandomizer(),
@@ -112,13 +112,13 @@ public class OpportunityTestModule implements TestModule.BuilderProvider, TestMo
         }
     }
 
-    public class OpportunityNameRandomizer implements TestModule.FieldRandomizer {
+    private class OpportunityNameRandomizer implements TestModule.FieldRandomizer {
         public Object generate(Integer index) {
             return 'Opportunity ' + (index + 1);
         }
     }
 
-    public class AmountRandomizer implements TestModule.FieldRandomizer {
+    private class AmountRandomizer implements TestModule.FieldRandomizer {
         public Object generate(Integer index) {
             return (index + 1) * 50000;
         }

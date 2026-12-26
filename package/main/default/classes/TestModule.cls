@@ -2,16 +2,14 @@
  * Copyright (c) 2026 Beyond The Cloud Sp. z o.o. (BeyondTheCloud.Dev)
  * Licensed under the MIT License (https://github.com/beyond-the-cloud-dev/test-lib/blob/main/LICENSE)
  * 
- * v0.0.2
+ * v1.0.0
 **/
 @IsTest
 global class TestModule {
     global interface BuilderProvider {
-        Builder Builder();
     }
 
     global interface MockerProvider {
-        Mocker Mocker();
     }
 
     global interface Builder {

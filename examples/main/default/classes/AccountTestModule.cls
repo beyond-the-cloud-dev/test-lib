@@ -70,7 +70,7 @@ public class AccountTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class Templates implements TestModule.Template {
+    private class Templates implements TestModule.Template {
         public SObject defaultTemplate() {
             return new Account(Name = 'Test Account', Industry = 'Technology');
         }
@@ -83,7 +83,7 @@ public class AccountTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class AccountRandomizer implements TestModule.RecordRandomizer {
+    private class AccountRandomizer implements TestModule.RecordRandomizer {
         public Map<SObjectField, TestModule.FieldRandomizer> randomizers() {
             return new Map<SObjectField, TestModule.FieldRandomizer>{
                 Account.Name => new CompanyNameRandomizer(),
@@ -92,7 +92,7 @@ public class AccountTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class IndustryRandomizer implements TestModule.FieldRandomizer {
+    private class IndustryRandomizer implements TestModule.FieldRandomizer {
         private List<String> industries = new List<String>{ 'Technology', 'Finance', 'Healthcare', 'Retail' };
 
         public Object generate(Integer index) {
@@ -100,7 +100,7 @@ public class AccountTestModule implements TestModule.BuilderProvider, TestModule
         }
     }
 
-    public class CompanyNameRandomizer implements TestModule.FieldRandomizer {
+    private class CompanyNameRandomizer implements TestModule.FieldRandomizer {
         public Object generate(Integer index) {
             return 'Company ' + (index + 1);
         }

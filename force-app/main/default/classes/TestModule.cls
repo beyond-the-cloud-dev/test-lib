@@ -2,17 +2,14 @@
  * Copyright (c) 2026 Beyond The Cloud Sp. z o.o. (BeyondTheCloud.Dev)
  * Licensed under the MIT License (https://github.com/beyond-the-cloud-dev/test-lib/blob/main/LICENSE)
  * 
- * v0.0.2
+ * v1.0.0
 **/
 @IsTest
-@TestVisible
-private class TestModule {
+public class TestModule {
     public interface BuilderProvider {
-        Builder Builder();
     }
 
     public interface MockerProvider {
-        Mocker Mocker();
     }
 
     public interface Builder {
